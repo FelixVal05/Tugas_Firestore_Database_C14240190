@@ -4,6 +4,7 @@ import FelixVal05.firebase.databinding.ActivityMainBinding
 import android.os.Bundle
 import android.util.Log
 import android.widget.ArrayAdapter
+import android.widget.SimpleAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -14,8 +15,10 @@ import com.google.firebase.firestore.firestore
 
 private lateinit var binding: ActivityMainBinding
 class MainActivity : AppCompatActivity() {
-    var dataProvinsi = ArrayList<dtProvinsi>()
-    lateinit var lvAdapter: ArrayAdapter<dtProvinsi>
+//    var dataProvinsi = ArrayList<dtProvinsi>()
+    var dataProvinsi: MutableList<Map<String,String>> = ArrayList()
+//    lateinit var lvAdapter: ArrayAdapter<dtProvinsi>
+    lateinit var lvAdapter: SimpleAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,10 +32,17 @@ class MainActivity : AppCompatActivity() {
         }
 
         val db = Firebase.firestore
-        lvAdapter = ArrayAdapter<dtProvinsi>(
+//        lvAdapter = ArrayAdapter<dtProvinsi>(
+//            this,
+//            android.R.layout.simple_list_item_1,
+//            dataProvinsi
+//        )
+        lvAdapter = SimpleAdapter(
             this,
-            android.R.layout.simple_list_item_1,
-            dataProvinsi
+            dataProvinsi,
+            android.R.layout.simple_list_item_2,
+            arrayOf<String>("Pro","Ibu"),
+            intArrayOf(android.R.id.text1,android.R.id.text2)
         )
         binding.lvData.adapter = lvAdapter
 
@@ -65,10 +75,14 @@ class MainActivity : AppCompatActivity() {
                 result ->
                 dataProvinsi.clear()
                 for (item in result){
-                    val itemdata = dtProvinsi(item.data["provinsi"].toString(),
-                        item.data["ibukota"].toString()
-                    )
-                    dataProvinsi.add(itemdata)
+//                    val itemdata = dtProvinsi(item.data["provinsi"].toString(),
+//                        item.data["ibukota"].toString()
+//                    )
+//                    dataProvinsi.add(itemdata)
+                    val dt: MutableMap<String,String> = HashMap(2)
+                    dt["Pro"] = item.data["provinsi"].toString()
+                    dt["Ibu"] = item.data["ibukota"].toString()
+                    dataProvinsi.add(dt)
                 }
                 lvAdapter.notifyDataSetChanged()
             }
