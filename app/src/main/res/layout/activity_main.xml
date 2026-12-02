@@ -8,6 +8,11 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:gravity="top|center">
+    <ImageView
+        android:id="@+id/ivUpload"
+        android:layout_width="64dp"
+        android:layout_height="64dp">
+    </ImageView>
     <EditText
         android:id="@+id/etProvinsi"
         android:layout_width="match_parent"
