@@ -2,12 +2,14 @@ package FelixVal05.firebase
 
 import FelixVal05.firebase.databinding.ActivityMainBinding
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.Firebase
+import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
 
 private lateinit var binding: ActivityMainBinding
@@ -34,7 +36,24 @@ class MainActivity : AppCompatActivity() {
         )
         binding.lvData.adapter = lvAdapter
 
+        binding.btnSimpan.setOnClickListener {
+            val provinsi = binding.etProvinsi.text.toString()
+            val ibukota = binding.etIbuKota.text.toString()
+            tambahData(db,provinsi,ibukota)
+        }
+    }
 
-
+    fun tambahData(db: FirebaseFirestore, provinsi:String, ibukota:String){
+        val dataBaru = dtProvinsi(provinsi,ibukota)
+        db.collection("tbProvinsi")
+            .add(dataBaru)
+            .addOnSuccessListener {
+                binding.etProvinsi.setText("")
+                binding.etIbuKota.setText("")
+                Log.d("Firebase",dataBaru.provinsi + "Berhasil ditambahkan")
+            }
+            .addOnFailureListener {
+                Log.d("Firebase",it.message.toString())
+            }
     }
 }
