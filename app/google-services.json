@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "602973562279",
+    "project_id": "fir-f554f",
+    "storage_bucket": "fir-f554f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:602973562279:android:5c9753a8cc37d73fa40282",
+        "android_client_info": {
+          "package_name": "FelixVal05.firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGcmTCLXG_lZDrid_elIw8N69qhyImVJU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
