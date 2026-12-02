@@ -12,11 +12,12 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
+import android.widget.ImageView
 
 private lateinit var binding: ActivityMainBinding
 class MainActivity : AppCompatActivity() {
 //    var dataProvinsi = ArrayList<dtProvinsi>()
-    var dataProvinsi: MutableList<Map<String,String>> = ArrayList()
+    var dataProvinsi: MutableList<Map<String,Any>> = ArrayList()
 //    lateinit var lvAdapter: ArrayAdapter<dtProvinsi>
     lateinit var lvAdapter: SimpleAdapter
 
@@ -41,9 +42,30 @@ class MainActivity : AppCompatActivity() {
             this,
             dataProvinsi,
             android.R.layout.simple_list_item_2,
-            arrayOf<String>("Pro","Ibu"),
-            intArrayOf(android.R.id.text1,android.R.id.text2)
+            arrayOf<String>("Img","Pro","Ibu"),
+            intArrayOf(R.id.imgLogo, R.id.text1, R.id.text2)
         )
+
+        lvAdapter.setViewBinder{view, data, _ ->
+            if (view.id == R.id.imgLogo){
+                val imgView = view as ImageView
+                val defaultImage = R.drawable.ic_launcher_background
+
+                if (data is String && data.isNotEmpty()){
+                    Glide.with(this@MainActivity)
+                        .load(data)
+                        .placeholder(defaultImage)
+                        .error(defaultImage)
+                        .centerCrop()
+                        .into(imgView)
+                }
+                else {
+                    imgView.setImageResource(defaultImage)
+                }
+                return@setViewBinder true
+            }
+            false
+        }
         binding.lvData.adapter = lvAdapter
 
         binding.btnSimpan.setOnClickListener {
@@ -53,7 +75,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.lvData.setOnItemLongClickListener {parent, view, position, id ->
-            val namaProvinsi = dataProvinsi[position]["Pro"]
+            val namaProvinsi = dataProvinsi[position]["Pro"].toString()
             if (namaProvinsi != null){
                 db.collection("tbProvinsi")
                     .document(namaProvinsi)
@@ -98,7 +120,8 @@ class MainActivity : AppCompatActivity() {
 //                        item.data["ibukota"].toString()
 //                    )
 //                    dataProvinsi.add(itemdata)
-                    val dt: MutableMap<String,String> = HashMap(2)
+                    val dt: MutableMap<String,Any> = HashMap(3)
+                    dt["Img"] = R.drawable.ic_launcher_background
                     dt["Pro"] = item.data["provinsi"].toString()
                     dt["Ibu"] = item.data["ibukota"].toString()
                     dataProvinsi.add(dt)
